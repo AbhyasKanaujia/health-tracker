@@ -1,0 +1,17 @@
+{
+  "name": "health-tracker",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "test": "npm test --workspaces --if-present",
+    "test:watch": "concurrently -n api,web -c blue,green \"npm run test:watch -w server\" \"npm run test:watch -w client\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
